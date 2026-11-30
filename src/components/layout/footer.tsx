@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 import { NAV_LINKS, SITE } from "@/config/site";
 
@@ -20,6 +20,13 @@ export function Footer() {
               />
             </Link>
             <p className="mt-2 text-sm text-muted-foreground">{SITE.tagline}</p>
+            <a
+              href={`mailto:${SITE.email}`}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary"
+            >
+              <Mail className="size-4 text-primary" />
+              {SITE.email}
+            </a>
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">

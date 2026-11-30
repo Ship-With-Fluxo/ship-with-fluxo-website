@@ -1,3 +1,4 @@
+import { SITE } from "@/config/site";
 import {
   Bell,
   Check,
@@ -211,6 +212,10 @@ export const FAQ = {
       question: "When can I join the pilot?",
       answer:
         "Fluxo is now onboarding pilot dispatch operators in Nigeria. Join the waitlist and the team will share availability as onboarding progresses.",
+    },
+    {
+      question: "How can I reach the team?",
+      answer: `Email us at ${SITE.email} and the team will get back to you.`,
     },
   ],
 };

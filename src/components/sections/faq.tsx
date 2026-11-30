@@ -5,7 +5,26 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SITE } from "@/config/site";
 import { FAQ } from "@/data/landing";
+
+/** Turns the team email inside an answer into a mailto link. */
+function renderAnswer(answer: string) {
+  const parts = answer.split(SITE.email);
+  if (parts.length === 1) return answer;
+  return (
+    <>
+      {parts[0]}
+      <a
+        href={`mailto:${SITE.email}`}
+        className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+      >
+        {SITE.email}
+      </a>
+      {parts[1]}
+    </>
+  );
+}
 
 export function Faq() {
   return (
@@ -23,7 +42,7 @@ export function Faq() {
           {FAQ.items.map((item) => (
             <AccordionItem key={item.question} value={item.question}>
               <AccordionTrigger>{item.question}</AccordionTrigger>
-              <AccordionContent>{item.answer}</AccordionContent>
+              <AccordionContent>{renderAnswer(item.answer)}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

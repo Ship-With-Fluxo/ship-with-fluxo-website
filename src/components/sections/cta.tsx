@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SITE } from "@/config/site";
 import { CTA } from "@/data/landing";
 import { useWaitlist } from "@/providers/waitlist-provider";
 
@@ -57,6 +58,15 @@ export function Cta() {
               </Button>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">{CTA.note}</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Questions?{" "}
+              <a
+                href={`mailto:${SITE.email}`}
+                className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
+              >
+                {SITE.email}
+              </a>
+            </p>
           </form>
         </div>
       </div>

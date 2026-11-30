@@ -3,7 +3,8 @@ export const SITE = {
   title: "Fluxo | Run your dispatch operations with clarity and control",
   description:
     "Fluxo is a dispatch and rider tracking app for Nigerian operators: create jobs, assign riders, follow deliveries live and keep accurate delivery counts.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shipwithfluxo.com",
+  email: "team@shipwithfluxo.com",
   tagline: "Dispatch with clarity and control.",
 } as const;
 
