@@ -33,11 +33,12 @@ const schema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
   phone: z
     .string()
-    .trim()
-    .min(1, "Enter a phone or WhatsApp number.")
-    .refine((v) => /^\+?[0-9\s()-]{7,20}$/.test(v), "Enter a valid phone number."),
+    .min(1, "Enter your phone number.")
+    .regex(/^\d+$/, "Phone number can only contain numbers.")
+    .min(11, "Phone number must be 11 digits.")
+    .max(11, "Phone number cannot be more than 11 digits."),
   company: z.string().trim().min(2, "Enter your company or business name."),
-  fleetSize: z.string().optional(),
+  fleetSize: z.string().min(1, "Select your fleet size."),
   website: z.string().optional(), // honeypot
 });
 
@@ -48,7 +49,7 @@ const EMPTY: FormValues = {
   email: "",
   phone: "",
   company: "",
-  fleetSize: undefined,
+  fleetSize: "",
   website: "",
 };
 
@@ -77,7 +78,7 @@ export function WaitlistModal({ open, onOpenChange, prefillEmail = "" }: Props) 
         email: values.email,
         phone: values.phone,
         company: values.company,
-        fleetSize: values.fleetSize ?? "",
+        fleetSize: values.fleetSize,
         website: values.website ?? "",
       }),
   });
@@ -144,14 +145,25 @@ export function WaitlistModal({ open, onOpenChange, prefillEmail = "" }: Props) 
                 />
               </Field>
 
-              <Field label="Phone / WhatsApp" htmlFor="wl-phone" error={errors.phone?.message}>
-                <Input
-                  id="wl-phone"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="0803 000 0000"
-                  aria-invalid={!!errors.phone}
-                  {...register("phone")}
+              <Field label="Phone number" htmlFor="wl-phone" error={errors.phone?.message}>
+                <Controller
+                  control={control}
+                  name="phone"
+                  render={({ field }) => (
+                    <Input
+                      id="wl-phone"
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      placeholder="08030000000"
+                      aria-invalid={!!errors.phone}
+                      name={field.name}
+                      ref={field.ref}
+                      onBlur={field.onBlur}
+                      value={field.value}
+                      onChange={(e) => field.onChange(e.target.value.replace(/\D/g, ""))}
+                    />
+                  )}
                 />
               </Field>
 
@@ -165,13 +177,13 @@ export function WaitlistModal({ open, onOpenChange, prefillEmail = "" }: Props) 
                 />
               </Field>
 
-              <Field label="Fleet size (optional)" htmlFor="wl-fleet">
+              <Field label="Fleet size" htmlFor="wl-fleet" error={errors.fleetSize?.message}>
                 <Controller
                   control={control}
                   name="fleetSize"
                   render={({ field }) => (
-                    <Select value={field.value ?? ""} onValueChange={field.onChange}>
-                      <SelectTrigger id="wl-fleet">
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <SelectTrigger id="wl-fleet" aria-invalid={!!errors.fleetSize}>
                         <SelectValue placeholder="How many riders do you manage?" />
                       </SelectTrigger>
                       <SelectContent>
